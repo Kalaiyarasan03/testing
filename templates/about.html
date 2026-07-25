@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About · Anjana Kitchen{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-split">
+  <div>
+    <p class="eyebrow">About Anjana Kitchen</p>
+    <h1>Food that keeps the table talking.</h1>
+    <p>We prepare Indian meals for everyday dining, family gatherings, corporate orders and celebrations, with a focus on quality, hygiene and dependable service.</p>
+  </div>
+  <img src="{% static 'img/about-kitchen.svg' %}" alt="Illustration of an Indian kitchen at work">
+</section>
+<section class="story-section section-pad">
+  <div class="story-number">01</div>
+  <div><p class="eyebrow">Our story</p><h2>Built around fresh preparation and familiar flavours.</h2></div>
+  <div class="rich-copy">
+    <p>Anjana Kitchen began with a straightforward idea: serve food with care, use fresh ingredients and make the experience welcoming. Today, our menu moves between South Indian breakfast staples, biryani, thali, curries, breads, snacks and sweets.</p>
+    <p>With outlets in Jurong East and Raffles Place, we serve individual diners and families while also supporting corporate food orders, party packages and bulk requirements.</p>
+  </div>
+</section>
+<section class="values-grid section-pad section-saffron">
+  <article><span>Q</span><h3>Quality preparation</h3><p>Recipes, ingredients and kitchen processes designed for consistent flavour.</p></article>
+  <article><span>H</span><h3>Hygiene first</h3><p>Clean handling and responsible food-service standards sit at the centre of operations.</p></article>
+  <article><span>F</span><h3>Flexible formats</h3><p>Dine-in, pickup, delivery, office meals, parties and bulk orders.</p></article>
+  <article><span>S</span><h3>Service with care</h3><p>Clear communication and practical support from enquiry to table.</p></article>
+</section>
+<section class="quote-banner">
+  <blockquote>“Good food is not just a dish. It is the warm little centre of the gathering.”</blockquote>
+  <a class="button button-light" href="{% url 'locations' %}">Visit Anjana Kitchen</a>
+</section>
+{% endblock %}

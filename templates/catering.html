@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Catering · Anjana Kitchen{% endblock %}
+{% block content %}
+<section class="page-hero catering-hero"><div><p class="eyebrow">Catering</p><h1>Feed the room, not the planning headache.</h1><p>Corporate meals, buffet catering, private parties and bulk food orders, shaped around your guest count and occasion.</p></div><img src="{% static 'img/catering.svg' %}" alt="Illustrated Indian catering buffet"></section>
+<section class="service-cards section-pad"><article><span>01</span><h3>Corporate meals</h3><p>Practical sets and recurring meal arrangements for teams and offices.</p></article><article><span>02</span><h3>Buffet &amp; parties</h3><p>Vegetarian and non-vegetarian spreads for gatherings and celebrations.</p></article><article><span>03</span><h3>Bulk orders</h3><p>Briyani, curries, snacks and sweets prepared in larger quantities.</p></article></section>
+<section class="form-section section-pad">
+  <div><p class="eyebrow">Tell us the plan</p><h2>Start a catering enquiry.</h2><p>Submission is stored in Django admin. Email notifications use the console backend locally and can be connected to SMTP in production.</p></div>
+  <form method="post" class="styled-form">{% csrf_token %}{% for field in form %}<div class="form-field {% if field.name == 'message' %}full-width{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span>*</span>{% endif %}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endfor %}<div class="full-width"><button class="button" type="submit">Send catering enquiry</button></div></form>
+</section>
+{% endblock %}

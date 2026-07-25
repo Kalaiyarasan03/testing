@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Checkout · Anjana Kitchen{% endblock %}
+{% block content %}
+<section class="compact-hero page-hero"><div><p class="eyebrow">Checkout</p><h1>Where should the feast land?</h1></div></section>
+<section class="checkout-layout section-pad">
+  <form method="post" class="styled-form">{% csrf_token %}{% for field in form %}<div class="form-field {% if field.name == 'notes' %}full-width{% endif %}" data-field="{{ field.name }}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span>*</span>{% endif %}</label>{{ field }}{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endfor %}<div class="full-width"><button class="button" type="submit">Place order request</button><p class="form-note">Payment and final fulfilment are subject to restaurant confirmation.</p></div></form>
+  <aside class="cart-summary"><p class="eyebrow">Order summary</p>{% for line in lines %}<div><span>{{ line.quantity }} × {{ line.item.name }}</span><strong>S${{ line.line_total }}</strong></div>{% endfor %}<hr><div><span>Subtotal</span><strong>S${{ subtotal }}</strong></div><p>Standard delivery fee: S${{ delivery_fee }}. Free-delivery threshold: S${{ free_delivery_minimum }}. Edit these values in <code>.env</code>.</p></aside>
+</section>
+{% endblock %}

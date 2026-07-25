@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Basket · Anjana Kitchen{% endblock %}
+{% block content %}
+<section class="compact-hero page-hero"><div><p class="eyebrow">Your basket</p><h1>A small stack of future happiness.</h1></div></section>
+<section class="cart-layout section-pad">
+  {% if lines %}
+  <form action="{% url 'cart_update' %}" method="post" class="cart-list">{% csrf_token %}{% for line in lines %}<article class="cart-line"><div><p class="eyebrow">{{ line.item.category }}</p><h3>{{ line.item.name }}</h3><p>{{ line.item.description }}</p></div><label>Qty<input type="number" min="0" max="25" name="qty_{{ line.item.id }}" value="{{ line.quantity }}"></label><strong>S${{ line.line_total }}</strong><button formaction="{% url 'cart_remove' line.item.id %}" class="remove-button" type="submit">Remove</button></article>{% endfor %}<button class="button button-outline" type="submit">Update basket</button></form>
+  <aside class="cart-summary"><p class="eyebrow">Summary</p><div><span>Subtotal</span><strong>S${{ subtotal }}</strong></div><p>Delivery fees, where applicable, are calculated at checkout.</p><a class="button" href="{% url 'checkout' %}">Continue to checkout</a><a class="text-link" href="{% url 'menu' %}">Add more dishes <span>→</span></a></aside>
+  {% else %}<div class="empty-state"><h2>Your basket is empty.</h2><p>The biryani is waiting patiently. The dosa is less patient.</p><a class="button" href="{% url 'menu' %}">Explore menu</a></div>{% endif %}
+</section>
+{% endblock %}

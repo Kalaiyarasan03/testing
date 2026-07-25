@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Locations · Anjana Kitchen{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero"><div><p class="eyebrow">Our venues</p><h1>Two tables, one warm welcome.</h1><p>Choose the west-side buzz of Jurong East or a convenient CBD meal at Raffles Place.</p></div></section>
+<section class="venue-list section-pad">
+  {% for location in locations %}
+  <article class="venue-row {% cycle '' 'reverse' %}">
+    <img src="{% static 'img/'|add:location.image_name %}" alt="Illustration of {{ location.name }}">
+    <div>
+      <p class="eyebrow">{{ location.eyebrow }}</p><h2>{{ location.name }}</h2><p>{{ location.description }}</p>
+      <dl><div><dt>Address</dt><dd>{{ location.full_address }}</dd></div><div><dt>Hours</dt><dd>{{ location.opening_hours|linebreaksbr }}</dd></div><div><dt>Contact</dt><dd><a href="tel:{{ location.phone }}">{{ location.phone }}</a></dd></div></dl>
+      <div class="button-row"><a class="button" href="{{ location.get_absolute_url }}">Venue details</a><a class="button button-outline" href="{% url 'reservations' %}?location={{ location.slug }}">Reserve</a></div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

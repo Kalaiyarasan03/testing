@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Delivery & Pickup · Anjana Kitchen{% endblock %}
+{% block content %}
+<section class="page-hero delivery-hero"><div><p class="eyebrow">Delivery &amp; pickup</p><h1>Your table can be anywhere.</h1><p>Build an order in the Django basket or continue to an outlet’s existing external ordering channel.</p><div class="button-row"><a class="button" href="{% url 'menu' %}">Build an order</a><a class="button button-outline" href="{% url 'cart' %}">View basket</a></div></div><img src="{% static 'img/delivery.svg' %}" alt="Illustration of food delivery from Anjana Kitchen"></section>
+<section class="delivery-options section-pad">
+  {% for location in locations %}
+  <article><img src="{% static 'img/'|add:location.image_name %}" alt="{{ location.name }}"><div><p class="eyebrow">Order from</p><h2>{{ location.name }}</h2><p>{{ location.full_address }}</p><p>{{ location.opening_hours|linebreaksbr }}</p><div class="button-row"><a class="button" href="{% url 'menu' %}?location={{ location.slug }}">Use Django basket</a>{% if location.order_url %}<a class="button button-outline" href="{{ location.order_url }}" rel="noopener">External ordering</a>{% endif %}</div></div></article>
+  {% endfor %}
+</section>
+<section class="delivery-note"><div><p class="eyebrow">Starter settings</p><h2>Delivery fee: S${{ delivery_fee }}</h2></div><p>The default project configuration applies an editable delivery fee and free-delivery threshold. Confirm the final commercial rules before publishing.</p></section>
+{% endblock %}

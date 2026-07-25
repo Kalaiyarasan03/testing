@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ location.name }} · Anjana Kitchen{% endblock %}
+{% block content %}
+<section class="venue-hero">
+  <img src="{% static 'img/'|add:location.image_name %}" alt="Illustration of {{ location.name }} outlet">
+  <div><p class="eyebrow">{{ location.eyebrow }}</p><h1>{{ location.name }}</h1><p>{{ location.description }}</p><div class="button-row"><a class="button" href="{% url 'reservations' %}?location={{ location.slug }}">Reserve now</a>{% if location.order_url %}<a class="button button-outline" href="{{ location.order_url }}" rel="noopener">Order externally</a>{% endif %}</div></div>
+</section>
+<section class="venue-info section-pad">
+  <div><p class="eyebrow">Find us</p><h2>{{ location.full_address }}</h2>{% if location.transport_note %}<p>{{ location.transport_note }}</p>{% endif %}{% if location.map_url %}<a class="text-link" href="{{ location.map_url }}" rel="noopener">Open in maps <span>↗</span></a>{% endif %}</div>
+  <div><p class="eyebrow">Opening hours</p><p class="hours-large">{{ location.opening_hours|linebreaksbr }}</p></div>
+  <div><p class="eyebrow">Contact</p><p class="hours-large"><a href="tel:{{ location.phone }}">{{ location.phone }}</a><br><a href="mailto:{{ location.email }}">{{ location.email }}</a></p></div>
+</section>
+{% if featured_items %}
+<section class="section-pad section-dark"><div class="section-heading horizontal-heading"><div><p class="eyebrow">At this outlet</p><h2>Popular choices.</h2></div><a class="button button-light" href="{% url 'menu' %}?location={{ location.slug }}">Full menu</a></div><div class="food-grid">{% for item in featured_items %}<article class="food-card"><img src="{% static 'img/'|add:item.image_name %}" alt="Illustration of {{ item.name }}"><div class="food-card-copy"><p class="eyebrow">{{ item.category }}</p><h3>{{ item.name }}</h3><p>{{ item.description }}</p><strong>S${{ item.price }}</strong></div></article>{% endfor %}</div></section>
+{% endif %}
+{% endblock %}

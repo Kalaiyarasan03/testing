@@ -1,0 +1,101 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Anjana Kitchen serves authentic Indian favourites, catering, pickup and delivery from Jurong East and Raffles Place, Singapore.">
+  <title>{% block title %}Anjana Kitchen · Singapore{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/logo-mark.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" data-header>
+    <div class="top-strip">
+      <span>Authentic Indian food · Jurong East &amp; Raffles Place</span>
+      <a href="tel:+6562531959">+65 6253 1959</a>
+    </div>
+    <div class="nav-shell">
+      <a class="brand" href="{% url 'home' %}" aria-label="Anjana Kitchen home">
+        <img src="{% static 'img/logo.svg' %}" alt="Anjana Kitchen">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle>
+        <span></span><span></span><span></span><b>Menu</b>
+      </button>
+      <nav id="primary-nav" class="primary-nav" data-menu>
+        <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+        <a href="{% url 'menu' %}" class="{% if request.resolver_match.url_name == 'menu' %}active{% endif %}">Menu</a>
+        <div class="nav-dropdown">
+          <button type="button" aria-expanded="false">Locations <span>⌄</span></button>
+          <div class="dropdown-panel">
+            <a href="{% url 'locations' %}">All locations</a>
+            {% for nav_location in nav_locations %}
+              <a href="{{ nav_location.get_absolute_url }}">{{ nav_location.name }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        <a href="{% url 'events' %}" class="{% if request.resolver_match.url_name == 'events' %}active{% endif %}">Events</a>
+        <a href="{% url 'catering' %}" class="{% if request.resolver_match.url_name == 'catering' %}active{% endif %}">Catering</a>
+        <a href="{% url 'delivery' %}" class="{% if request.resolver_match.url_name == 'delivery' %}active{% endif %}">Delivery</a>
+        <a class="nav-reserve" href="{% url 'reservations' %}">Reservations</a>
+        <a class="cart-link" href="{% url 'cart' %}" aria-label="Basket with {{ cart_count }} items">Basket <span>{{ cart_count }}</span></a>
+      </nav>
+    </div>
+  </header>
+
+  {% include 'partials/messages.html' %}
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <section class="newsletter-block">
+    <div>
+      <p class="eyebrow">Stay in the loop</p>
+      <h2>Fresh plates, new events, no inbox avalanche.</h2>
+    </div>
+    <form action="{% url 'newsletter_signup' %}" method="post" class="newsletter-form">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.path }}">
+      {{ newsletter_form.email }}
+      <button class="button button-light" type="submit">Join updates</button>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="{% static 'img/logo-light.svg' %}" alt="Anjana Kitchen">
+      <p>Good food, made with heart. Indian favourites prepared for dine-in, pickup, delivery and catering across Singapore.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="{% url 'menu' %}">Menu</a>
+      <a href="{% url 'locations' %}">Locations</a>
+      <a href="{% url 'events' %}">Events</a>
+      <a href="{% url 'reservations' %}">Reservations</a>
+    </div>
+    <div>
+      <h3>Order &amp; gather</h3>
+      <a href="{% url 'delivery' %}">Delivery &amp; pickup</a>
+      <a href="{% url 'catering' %}">Catering enquiries</a>
+      <a href="{% url 'cart' %}">Your basket</a>
+      <a href="mailto:admin@anjanakitchen.com">admin@anjanakitchen.com</a>
+    </div>
+    <div>
+      <h3>Visit</h3>
+      {% for nav_location in nav_locations %}
+        <a href="{{ nav_location.get_absolute_url }}">{{ nav_location.name }} · {{ nav_location.phone }}</a>
+      {% endfor %}
+      <a href="https://wa.me/6593855508" rel="noopener">WhatsApp +65 9385 5508</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© {% now "Y" %} Anjana Kitchen Pte. Ltd.</span>
+      <span>Editable Django restaurant platform</span>
+    </div>
+  </footer>
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

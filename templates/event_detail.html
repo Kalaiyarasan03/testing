@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ event.title }} · Anjana Kitchen{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-split"><div><p class="eyebrow">{{ event.event_date|date:"l, d F Y" }}</p><h1>{{ event.title }}</h1><p>{{ event.summary }}</p></div><img src="{% static 'img/'|add:event.image_name %}" alt="Illustration for {{ event.title }}"></section>
+<section class="event-detail section-pad"><div class="rich-copy"><h2>About this gathering</h2>{{ event.description|linebreaks }}<div class="button-row">{% if event.booking_url %}<a class="button" href="{{ event.booking_url }}" rel="noopener">Book event</a>{% else %}<a class="button" href="{% url 'reservations' %}{% if event.location %}?location={{ event.location.slug }}{% endif %}">Request a table</a>{% endif %}<a class="button button-outline" href="{% url 'events' %}">Back to events</a></div></div><aside><p class="eyebrow">Details</p><dl><div><dt>Date</dt><dd>{{ event.event_date|date:"d F Y" }}</dd></div><div><dt>Time</dt><dd>{{ event.start_time|time:"g:i A" }}{% if event.end_time %}–{{ event.end_time|time:"g:i A" }}{% endif %}</dd></div><div><dt>Venue</dt><dd>{{ event.location.name|default:"To be announced" }}</dd></div></dl></aside></section>
+{% endblock %}

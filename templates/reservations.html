@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Reservations · Anjana Kitchen{% endblock %}
+{% block content %}
+<section class="compact-hero page-hero"><div><p class="eyebrow">Reservations</p><h1>Save a seat for something delicious.</h1><p>Choose Jurong East or Raffles Place. Requests are stored in the admin dashboard and marked “New” until your team confirms them.</p></div></section>
+<section class="reservation-layout section-pad">
+  <form method="post" class="styled-form reservation-form">{% csrf_token %}{% for field in form %}<div class="form-field {% if field.name == 'special_requests' %}full-width{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span>*</span>{% endif %}</label>{{ field }}{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endfor %}<div class="full-width"><button class="button" type="submit">Request reservation</button><p class="form-note">This sends a request, not an automatic confirmation.</p></div></form>
+  <aside class="reservation-aside"><p class="eyebrow">Our venues</p>{% for location in locations %}<article><h3>{{ location.name }}</h3><p>{{ location.full_address }}</p><p>{{ location.opening_hours|linebreaksbr }}</p><a href="tel:{{ location.phone }}">{{ location.phone }}</a></article>{% endfor %}<div class="policy-box"><h3>Things to note</h3><p>For groups above 30, special menus or private-event arrangements, use the catering enquiry page.</p></div></aside>
+</section>
+{% endblock %}

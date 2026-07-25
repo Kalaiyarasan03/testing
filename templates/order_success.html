@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Order received · Anjana Kitchen{% endblock %}
+{% block content %}<section class="success-page"><div class="success-mark">✓</div><p class="eyebrow">Order request received</p><h1>The kitchen has a new mission.</h1><p>Your reference is <strong>{{ order.reference|stringformat:"s"|slice:":8"|upper }}</strong>. Total: <strong>S${{ order.total }}</strong>.</p><p>This starter application records the order in Django admin. The restaurant should confirm timing, payment and delivery details with the customer.</p><div class="button-row"><a class="button" href="{% url 'home' %}">Return home</a><a class="button button-outline" href="{% url 'menu' %}">Browse menu</a></div></section>{% endblock %}

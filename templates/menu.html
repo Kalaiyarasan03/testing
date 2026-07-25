@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Menu · Anjana Kitchen{% endblock %}
+{% block content %}
+<section class="page-hero menu-hero">
+  <div><p class="eyebrow">On the menu</p><h1>More than one way to find comfort.</h1><p>Filter the editable starter menu by category or outlet, then add dishes to the built-in session basket.</p></div>
+  <img src="{% static 'img/menu-spread.svg' %}" alt="Illustrated spread of Indian menu dishes">
+</section>
+<section class="menu-browser section-pad">
+  <form class="filter-bar" method="get">
+    <label>Search<input type="search" name="q" value="{{ query }}" placeholder="Briyani, paneer, sweets…"></label>
+    <label>Category<select name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></label>
+    <label>Location<select name="location"><option value="">Both locations</option>{% for location in locations %}<option value="{{ location.slug }}" {% if selected_location == location.slug %}selected{% endif %}>{{ location.name }}</option>{% endfor %}</select></label>
+    <button class="button" type="submit">Apply filters</button>
+    <a class="filter-reset" href="{% url 'menu' %}">Reset</a>
+  </form>
+  <div class="menu-list">
+    {% regroup items by category as grouped_items %}
+    {% for group in grouped_items %}
+      <section class="menu-category">
+        <header><div><p class="eyebrow">{{ group.grouper.description }}</p><h2>{{ group.grouper.name }}</h2></div><span>{{ group.list|length }} dishes</span></header>
+        <div class="menu-items-grid">
+          {% for item in group.list %}
+            <article class="menu-item-card">
+              <img src="{% static 'img/'|add:item.image_name %}" alt="Illustration of {{ item.name }}">
+              <div class="menu-item-main">
+                <div class="food-meta"><span>{% if item.vegetarian %}Vegetarian{% else %}Non-vegetarian{% endif %}</span><span>{{ item.get_spice_level_display }}</span></div>
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+                <small>Available: {% for place in item.available_at.all %}{{ place.name }}{% if not forloop.last %}, {% endif %}{% empty %}Ask restaurant{% endfor %}</small>
+              </div>
+              <div class="menu-item-buy"><strong>S${{ item.price }}</strong><form method="post" action="{% url 'cart_add' item.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="button button-small" type="submit">Add</button></form></div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% empty %}
+      <div class="empty-state"><h2>No dishes found.</h2><p>Try removing a filter or search for another menu item.</p><a class="button" href="{% url 'menu' %}">Show full menu</a></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
